@@ -188,7 +188,14 @@ def idioma(call):
 
         if os.path.exists(video_path):
             with open(video_path, "rb") as video:
-                bot.send_video(chat_id, video, caption=mensagens[lang]["video_caption"], reply_markup=markup)
+                bot.send_video(
+    chat_id,
+    video,
+    width=512,
+    height=680,
+    caption=mensagens[lang]["video_caption"],
+    reply_markup=markup
+)
     except Exception as e:
         print("ERRO VIDEO:", e)
 
